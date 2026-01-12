@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AISCA – Questionnaire Data (court)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>🧠 AISCA – Orientation Métiers Data</h1>
+    <p class="muted">Questionnaire court – niveaux en Likert (1 = débutant, 5 = expert)</p>
+  </header>
+
+  <main class="container">
+    <form id="aiscaForm" class="card">
+
+      <!-- 1) Métier / Statut -->
+      <h2>1️⃣ Métier / Statut</h2>
+      <label>Quel est ton statut ou ton métier actuel ? *</label>
+      <select id="status" required>
+        <option value="">-- Sélectionne --</option>
+        <option>Étudiant(e)</option>
+
+        <!-- Métiers uniques du CSV (colonne metier) -->
+        <option>Data Analyst</option>
+        <option>Data Scientist</option>
+        <option>Data Engineer</option>
+        <option>Data Architect</option>
+        <option>Data Governance</option>
+        <option>ML Engineer</option>
+        <option>AI Specialist</option>
+        <option>NLP & GenAI Engineer</option>
+
+        <option>Autre</option>
+      </select>
+
+      <input
+        id="status_other"
+        type="text"
+        class="mt8"
+        placeholder="Si 'Autre', précise ton métier/statut..."
+        style="display:none;"
+      />
+
+      <hr />
+
+      <!-- 2) Secteur -->
+      <h2>2️⃣ Secteur d’activité</h2>
+      <label>Dans quel secteur travailles-tu (ou aimerais-tu travailler) ? *</label>
+      <select id="sector" required>
+        <option value="">-- Sélectionne un secteur --</option>
+        <option>Marketing / Digital</option>
+        <option>Informatique / IT</option>
+        <option>Finance / Banque</option>
+        <option>Logistique / Supply Chain</option>
+        <option>Santé</option>
+        <option>E-commerce</option>
+        <option>Industrie</option>
+        <option>Éducation</option>
+        <option>Autre</option>
+      </select>
+
+      <input
+        id="sector_other"
+        type="text"
+        class="mt8"
+        placeholder="Si 'Autre', précise le secteur..."
+        style="display:none;"
+      />
+
+      <hr />
+
+      <!-- 3) Rôle / Objectif -->
+      <h2>3️⃣ Rôle / Objectif</h2>
+      <label>Quel est ton rôle actuel ou ton objectif dans la data ? *</label>
+      <input
+        type="text"
+        id="role"
+        required
+        placeholder="Ex: analyser des ventes, créer des dashboards, automatiser des traitements..."
+      />
+
+      <hr />
+
+      <!-- 4) Compétences -->
+      <h2>4️⃣ Compétences principales</h2>
+      <label>Quelles sont tes principales compétences ? * (au moins 1)</label>
+      <div class="grid3" id="skillsCheckboxes"></div>
+
+      <hr />
+
+      <!-- 5) Outils – Likert -->
+      <h2>5️⃣ Outils utilisés – Niveau (1 = débutant, 5 = expert)</h2>
+
+      <div class="grid2">
+        <div class="field">
+          <label>SQL</label>
+          <input type="range" min="1" max="5" value="3" id="likert_sql" />
+          <span class="badge" data-for="likert_sql">3</span>
+        </div>
+
+        <div class="field">
+          <label>Python</label>
+          <input type="range" min="1" max="5" value="3" id="likert_python" />
+          <span class="badge" data-for="likert_python">3</span>
+        </div>
+
+        <div class="field">
+          <label>Excel / Google Sheets</label>
+          <input type="range" min="1" max="5" value="3" id="likert_excel" />
+          <span class="badge" data-for="likert_excel">3</span>
+        </div>
+
+        <div class="field">
+          <label>Power BI / Tableau</label>
+          <input type="range" min="1" max="5" value="3" id="likert_bi" />
+          <span class="badge" data-for="likert_bi">3</span>
+        </div>
+
+        <div class="field">
+          <label>Machine Learning</label>
+          <input type="range" min="1" max="5" value="2" id="likert_ml" />
+          <span class="badge" data-for="likert_ml">2</span>
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- 6) Description libre -->
+      <h2>6️⃣ Ce que tu aimes faire dans la data</h2>
+      <label>En quelques phrases, qu’est-ce que tu aimes faire dans la data ? *</label>
+      <textarea
+        id="description"
+        rows="4"
+        required
+        placeholder="Ex: J’aime analyser des données marketing pour aider à la décision. Je préfère les dashboards aux modèles ML."
+      ></textarea>
+
+      <div class="actions">
+        <label class="inline">
+          <input type="checkbox" id="consent" checked />
+          J’accepte le stockage local des réponses (JSON) côté backend.
+        </label>
+
+        <button type="submit" id="submitBtn">✅ Envoyer</button>
+      </div>
+
+      <div id="statusMsg" class="status" aria-live="polite"></div>
+    </form>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "theme": "AISCA – Orientation métiers data (court)",
+    "submitted_at": "2026-01-12T15:46:58.330Z",
+    "received_at": "2026-01-12T16:46:58"
+  },
+  "profile": {
+    "status": "Étudiant(e)",
+    "sector": "E-commerce",
+    "role_or_goal": "analyser les ventes"
+  },
+  "skills": [
+    "Analyse de données",
+    "Nettoyage / préparation des données",
+    "Visualisation / dashboards",
+    "Bases de données / SQL",
+    "Pipelines / ETL"
+  ],
+  "tools_likert": {
+    "sql": 5,
+    "python": 5,
+    "excel": 5,
+    "bi": 4,
+    "ml": 2
+  },
+  "free_text": "J'aime analyser les données"
+}

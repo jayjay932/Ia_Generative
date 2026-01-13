@@ -1,0 +1,183 @@
+{
+  "session_id": "4a118692-0420-4332-b9be-7b3997a35f5c",
+  "analysis": {
+    "block_scores": {
+      "Collecte & Préparation": {
+        "score": 0.453,
+        "weight": 1.0,
+        "top_competences": [
+          {
+            "nom": "Sampling stratégique",
+            "score": 0.281
+          },
+          {
+            "nom": "Gestion données manquantes",
+            "score": 0.28
+          },
+          {
+            "nom": "Data profiling",
+            "score": 0.264
+          }
+        ]
+      },
+      "Analyse & Visualisation": {
+        "score": 0.361,
+        "weight": 1.0,
+        "top_competences": [
+          {
+            "nom": "Analyse de cohortes",
+            "score": 0.272
+          },
+          {
+            "nom": "Tests statistiques",
+            "score": 0.264
+          },
+          {
+            "nom": "Storytelling data",
+            "score": 0.24
+          }
+        ]
+      },
+      "Machine Learning": {
+        "score": 0.428,
+        "weight": 1.2,
+        "top_competences": [
+          {
+            "nom": "Natural Language Processing",
+            "score": 0.389
+          },
+          {
+            "nom": "Feature selection",
+            "score": 0.277
+          },
+          {
+            "nom": "Reinforcement Learning",
+            "score": 0.268
+          }
+        ]
+      },
+      "Big Data & Engineering": {
+        "score": 0.286,
+        "weight": 1.1,
+        "top_competences": [
+          {
+            "nom": "CI/CD pipelines",
+            "score": 0.295
+          },
+          {
+            "nom": "Data warehousing",
+            "score": 0.278
+          },
+          {
+            "nom": "Data streaming",
+            "score": 0.268
+          }
+        ]
+      },
+      "Outils & Technologies": {
+        "score": 0.5,
+        "weight": 1.0,
+        "top_competences": [
+          {
+            "nom": "PyTorch framework",
+            "score": 0.316
+          },
+          {
+            "nom": "Programmation R",
+            "score": 0.288
+          },
+          {
+            "nom": "Jupyter notebooks",
+            "score": 0.255
+          }
+        ]
+      },
+      "Communication & Business": {
+        "score": 0.168,
+        "weight": 0.9,
+        "top_competences": [
+          {
+            "nom": "Business acumen",
+            "score": 0.277
+          },
+          {
+            "nom": "Collaboration équipe",
+            "score": 0.276
+          },
+          {
+            "nom": "Documentation technique",
+            "score": 0.165
+          }
+        ]
+      }
+    },
+    "score_global": 0.37,
+    "metiers_recommandes": [
+      {
+        "metier": "Data Analyst",
+        "score": 0.327,
+        "description": "Analyse des données pour produire des insights business actionnables. Crée des tableaux de bord et rapports pour la prise de décision. Maîtrise SQL, Excel, outils de visualisation.",
+        "salaire_moyen": "35-45K€",
+        "niveau": "Junior",
+        "blocs_cles": [
+          "Collecte & Préparation",
+          "Analyse & Visualisation",
+          "Communication & Business"
+        ]
+      },
+      {
+        "metier": "Marketing Data Analyst",
+        "score": 0.327,
+        "description": "Analyse les performances marketing et ROI des campagnes. Attribution multi-touch, segmentation clients, A/B testing. Optimise les budgets marketing par la data.",
+        "salaire_moyen": "35-50K€",
+        "niveau": "Junior",
+        "blocs_cles": [
+          "Collecte & Préparation",
+          "Analyse & Visualisation",
+          "Communication & Business"
+        ]
+      }
+    ],
+    "competences_a_developper": [
+      {
+        "competence": "Gradient Boosting",
+        "bloc": "Machine Learning",
+        "score_actuel": -0.036,
+        "priorite": "Haute"
+      },
+      {
+        "competence": "NumPy arrays",
+        "bloc": "Outils & Technologies",
+        "score_actuel": -0.006,
+        "priorite": "Haute"
+      },
+      {
+        "competence": "TensorFlow framework",
+        "bloc": "Outils & Technologies",
+        "score_actuel": -0.001,
+        "priorite": "Haute"
+      },
+      {
+        "competence": "Cloud computing Azure",
+        "bloc": "Big Data & Engineering",
+        "score_actuel": 0.012,
+        "priorite": "Haute"
+      },
+      {
+        "competence": "Hadoop ecosystem",
+        "bloc": "Big Data & Engineering",
+        "score_actuel": 0.028,
+        "priorite": "Haute"
+      }
+    ]
+  },
+  "genai_outputs": {
+    "plan_progression": "📋 PLAN DE PROGRESSION (Version Standard)\n\nCompétences prioritaires à développer:\n1. Gradient Boosting (Bloc: Machine Learning)\n2. NumPy arrays (Bloc: Outils & Technologies)\n3. TensorFlow framework (Bloc: Outils & Technologies)\n\n💡 Recommandation: Concentrez-vous sur ces compétences pour améliorer votre score global.",
+    "executive_summary": "Profil Étudiant (École d'ingénieur) avec un score de couverture de 37%. Orienté vers les métiers: Data Analyst, Marketing Data Analyst."
+  },
+  "metadata": {
+    "timestamp": "2026-01-13T03:51:15.133276",
+    "texte_enrichi": false,
+    "last_update": "2026-01-13T03:51:15.133276"
+  }
+}

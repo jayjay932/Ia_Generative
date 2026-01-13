@@ -1,0 +1,93 @@
+CompetenceID,Competence,Bloc,Description
+C001,Collecte de données web,Collecte & Préparation,Extraction de données depuis sites web via web scraping et APIs
+C002,Nettoyage de données,Collecte & Préparation,Traitement des valeurs manquantes et aberrantes dans les datasets
+C003,Transformation ETL,Collecte & Préparation,Extraction transformation et chargement de données entre systèmes
+C004,Gestion données SQL,Collecte & Préparation,Requêtage et manipulation de bases de données relationnelles avec SQL
+C005,Intégration données,Collecte & Préparation,Consolidation de sources de données hétérogènes
+C006,Validation qualité données,Collecte & Préparation,Contrôle de la cohérence et fiabilité des données collectées
+C007,Normalisation données,Collecte & Préparation,Standardisation et mise en forme des données pour analyse
+C008,Gestion données manquantes,Collecte & Préparation,Imputation et traitement statistique des valeurs manquantes
+C009,Feature engineering,Collecte & Préparation,Création et sélection de variables pertinentes pour la modélisation
+C010,Encodage variables catégorielles,Collecte & Préparation,Transformation de variables qualitatives en format numérique
+C011,Détection anomalies,Collecte & Préparation,Identification automatique de valeurs aberrantes et outliers
+C012,Sampling stratégique,Collecte & Préparation,Création d'échantillons représentatifs pour l'analyse
+C013,Data profiling,Collecte & Préparation,Analyse exploratoire des caractéristiques d'un dataset
+C014,Gestion données temporelles,Collecte & Préparation,Manipulation et structuration de séries temporelles
+C015,Gestion données géospatiales,Collecte & Préparation,Traitement de coordonnées GPS et données cartographiques
+C016,Statistiques descriptives,Analyse & Visualisation,Calcul de moyennes médianes écart-types et distributions
+C017,Tests statistiques,Analyse & Visualisation,Application de tests d'hypothèses et intervalles de confiance
+C018,Analyse de corrélation,Analyse & Visualisation,Étude des relations entre variables numériques
+C019,Analyse de régression,Analyse & Visualisation,Modélisation de relations linéaires et non-linéaires
+C020,Analyse de variance,Analyse & Visualisation,Comparaison statistique de moyennes entre groupes
+C021,Analyse en composantes principales,Analyse & Visualisation,Réduction de dimensionnalité par PCA
+C022,Clustering hiérarchique,Analyse & Visualisation,Classification non supervisée avec dendrogrammes
+C023,Segmentation clientèle,Analyse & Visualisation,Identification de groupes homogènes dans une base client
+C024,Analyse de séries temporelles,Analyse & Visualisation,Modélisation de tendances saisonnalités et cycles
+C025,Visualisation avec Matplotlib,Analyse & Visualisation,Création de graphiques statistiques en Python
+C026,Visualisation avec Seaborn,Analyse & Visualisation,Production de visualisations statistiques avancées
+C027,Dashboards interactifs,Analyse & Visualisation,Conception de tableaux de bord dynamiques et interactifs
+C028,Visualisation Power BI,Analyse & Visualisation,Création de rapports visuels avec Microsoft Power BI
+C029,Visualisation Tableau,Analyse & Visualisation,Production de visualisations business avec Tableau Software
+C030,Storytelling data,Analyse & Visualisation,Communication narrative des insights par la visualisation
+C031,Cartographie données,Analyse & Visualisation,Représentation géographique de données avec cartes interactives
+C032,Analyse exploratoire données,Analyse & Visualisation,Investigation visuelle et statistique de datasets inconnus
+C033,A/B Testing,Analyse & Visualisation,Conception et analyse d'expériences contrôlées
+C034,Analyse de cohortes,Analyse & Visualisation,Étude du comportement de groupes utilisateurs dans le temps
+C035,Régression linéaire,Machine Learning,Prédiction de variables continues par modèles linéaires
+C036,Régression logistique,Machine Learning,Classification binaire par régression logistique
+C037,Arbres de décision,Machine Learning,Modélisation par arbres de classification et régression
+C038,Random Forest,Machine Learning,Ensemble learning avec forêts aléatoires d'arbres
+C039,Gradient Boosting,Machine Learning,Techniques XGBoost LightGBM et CatBoost
+C040,Support Vector Machines,Machine Learning,Classification par machines à vecteurs de support
+C041,K-means clustering,Machine Learning,Regroupement non supervisé par centres de gravité
+C042,DBSCAN clustering,Machine Learning,Clustering basé sur la densité spatiale des points
+C043,Réseaux de neurones,Machine Learning,Deep learning avec architectures neuronales
+C044,Convolutional Neural Networks,Machine Learning,Réseaux convolutifs pour traitement d'images
+C045,Recurrent Neural Networks,Machine Learning,Réseaux récurrents pour séquences temporelles
+C046,Transformers,Machine Learning,Architectures attention pour NLP et vision
+C047,Transfer learning,Machine Learning,Réutilisation de modèles pré-entraînés
+C048,Hyperparameter tuning,Machine Learning,Optimisation des paramètres de modèles ML
+C049,Cross-validation,Machine Learning,Validation croisée pour évaluation robuste
+C050,Feature selection,Machine Learning,Sélection automatique de variables pertinentes
+C051,Ensemble methods,Machine Learning,Combinaison de multiples modèles pour améliorer performances
+C052,Time series forecasting,Machine Learning,Prédiction de séries temporelles avec ML
+C053,Anomaly detection ML,Machine Learning,Détection d'anomalies par apprentissage automatique
+C054,Recommender systems,Machine Learning,Systèmes de recommandation collaboratifs et content-based
+C055,Natural Language Processing,Machine Learning,Traitement automatique du langage naturel
+C056,Computer Vision,Machine Learning,Analyse et compréhension d'images par deep learning
+C057,Reinforcement Learning,Machine Learning,Apprentissage par renforcement et agents autonomes
+C058,AutoML,Machine Learning,Automatisation de la sélection et tuning de modèles
+C059,Model interpretability,Machine Learning,Explicabilité des décisions de modèles ML avec SHAP LIME
+C060,MLOps practices,Machine Learning,Industrialisation et déploiement continu de modèles
+C061,Hadoop ecosystem,Big Data & Engineering,Manipulation de données massives avec Hadoop HDFS MapReduce
+C062,Apache Spark,Big Data & Engineering,Traitement distribué de big data avec PySpark
+C063,Data streaming,Big Data & Engineering,Traitement temps réel avec Kafka et Flink
+C064,NoSQL databases,Big Data & Engineering,Gestion de bases non relationnelles MongoDB Cassandra
+C065,Cloud computing AWS,Big Data & Engineering,Services cloud Amazon pour data engineering S3 EC2 Redshift
+C066,Cloud computing Azure,Big Data & Engineering,Plateforme Microsoft Azure pour solutions data
+C067,Cloud computing GCP,Big Data & Engineering,Google Cloud Platform pour projets data et ML
+C068,Containerization Docker,Big Data & Engineering,Déploiement d'applications en conteneurs Docker
+C069,Orchestration Kubernetes,Big Data & Engineering,Gestion de clusters de conteneurs avec K8s
+C070,CI/CD pipelines,Big Data & Engineering,Intégration et déploiement continus automatisés
+C071,Data warehousing,Big Data & Engineering,Conception d'entrepôts de données dimensionnels
+C072,Data lakes,Big Data & Engineering,Architecture de lacs de données pour stockage massif
+C073,API REST development,Big Data & Engineering,Développement d'APIs RESTful pour services data
+C074,Microservices architecture,Big Data & Engineering,Conception d'applications en microservices
+C075,Infrastructure as Code,Big Data & Engineering,Automatisation infrastructure avec Terraform Ansible
+C076,Monitoring & logging,Big Data & Engineering,Surveillance de systèmes data avec outils de monitoring
+C077,Data security,Big Data & Engineering,Sécurisation des données et conformité RGPD
+C078,Version control Git,Big Data & Engineering,Gestion de versions de code avec Git et GitHub
+C079,Programmation Python,Outils & Technologies,Maîtrise du langage Python pour data science
+C080,Programmation R,Outils & Technologies,Utilisation du langage R pour analyses statistiques
+C081,Programmation Scala,Outils & Technologies,Développement Scala pour big data et Spark
+C082,Jupyter notebooks,Outils & Technologies,Création de notebooks interactifs pour analyses
+C083,Pandas DataFrames,Outils & Technologies,Manipulation de données tabulaires avec pandas
+C084,NumPy arrays,Outils & Technologies,Calculs numériques avec tableaux multidimensionnels
+C085,Scikit-learn library,Outils & Technologies,Machine learning avec bibliothèque scikit-learn
+C086,TensorFlow framework,Outils & Technologies,Deep learning avec framework TensorFlow
+C087,PyTorch framework,Outils & Technologies,Réseaux neuronaux avec bibliothèque PyTorch
+C088,Communication insights,Communication & Business,Présentation claire de résultats techniques à non-techniques
+C089,Business acumen,Communication & Business,Compréhension des enjeux business et ROI data
+C090,Gestion de projet agile,Communication & Business,Management de projets data en mode agile Scrum
+C091,Documentation technique,Communication & Business,Rédaction de documentation complète et claire
+C092,Collaboration équipe,Communication & Business,Travail en équipe multidisciplinaire data/dev/business

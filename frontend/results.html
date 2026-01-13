@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AISCA DataCareer - Vos Résultats</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <span>AISCA DataCareer</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">Nouveau Profil</a></li>
+                <li><a href="/chat">Chat Assistant</a></li>
+                <li><a href="#" class="active">Résultats</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="section-hero" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; padding: 3rem 0;">
+        <div class="container-narrow text-center">
+            <h1 class="fade-in" style="color: white;">Votre Analyse de Profil</h1>
+            <div id="scoreGlobal" class="fade-in" style="animation-delay: 0.1s; font-size: 3rem; font-weight: 700; margin-top: 1rem;">
+                ---%
+            </div>
+            <p class="fade-in" style="animation-delay: 0.2s; color: rgba(255,255,255,0.9); font-size: 1.1rem;">
+                Score de couverture des compétences
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section">
+        <div class="container">
+            
+            <!-- TOP 3 Métiers -->
+            <div class="mb-4">
+                <h2 style="text-align: center; margin-bottom: 2rem;">🎯 Vos 3 Métiers Recommandés</h2>
+                <div id="metiersContainer" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                    <!-- Généré dynamiquement -->
+                </div>
+            </div>
+
+            <!-- Graphiques -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem;">
+                
+                <!-- Radar Chart -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📊 Profil par Blocs de Compétences</h3>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="radarChart" style="max-height: 350px;"></canvas>
+                    </div>
+                </div>
+
+                <!-- Bar Chart -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📈 Scores Détaillés</h3>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="barChart" style="max-height: 350px;"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Compétences à Développer -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h3 class="card-title">📚 Compétences Prioritaires à Développer</h3>
+                </div>
+                <div class="card-body">
+                    <div id="competencesContainer">
+                        <!-- Généré dynamiquement -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Plan de Progression GenAI -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h3 class="card-title">🚀 Votre Plan de Progression Personnalisé</h3>
+                    <span class="badge badge-info">Généré par IA</span>
+                </div>
+                <div class="card-body">
+                    <div id="planProgression" style="white-space: pre-wrap; line-height: 1.8; color: var(--text-secondary);">
+                        Chargement...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Synthèse Executive -->
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h3 class="card-title">✍️ Synthèse Executive (LinkedIn Ready)</h3>
+                    <button class="btn btn-secondary" onclick="copyExecutiveSummary()" style="padding: 0.5rem 1rem;">
+                        📋 Copier
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div id="executiveSummary" style="background: var(--bg-light); padding: 1.5rem; border-radius: var(--border-radius-small); font-size: 1.05rem; line-height: 1.8; font-style: italic;">
+                        Chargement...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 3rem;">
+                <button class="btn btn-secondary" onclick="downloadResults()">
+                    💾 Télécharger (JSON)
+                </button>
+                <button class="btn btn-primary" onclick="window.location.href='/chat'">
+                    💬 Discuter avec l'Assistant
+                </button>
+                <button class="btn btn-secondary" onclick="window.location.href='/'">
+                    🔄 Nouvelle Analyse
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: var(--bg-white); padding: 2rem 0; margin-top: 4rem; border-top: 1px solid var(--bg-gray);">
+        <div class="container text-center">
+            <p style="color: var(--text-light);">
+                © 2026 AISCA DataCareer - Projet Académique EFREI
+            </p>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p class="loading-text">Chargement de vos résultats...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/assets/js/app.js"></script>
+    <script src="/assets/js/charts.js"></script>
+    <script>
+        // Chargement des résultats au démarrage
+        document.addEventListener('DOMContentLoaded', async () => {
+            await loadResults();
+        });
+
+        async function loadResults() {
+            try {
+                // Récupération des résultats depuis le storage
+                const results = Storage.load('aisca_analysis_result');
+                
+                if (!results) {
+                    UI.showToast('Aucun résultat trouvé. Veuillez d\'abord compléter le questionnaire.', 'warning');
+                    setTimeout(() => window.location.href = '/', 2000);
+                    return;
+                }
+
+                console.log('Résultats chargés:', results);
+
+                // Affichage des données
+                displayResults(results);
+                
+                UI.setLoading(false);
+
+            } catch (error) {
+                console.error('Erreur chargement résultats:', error);
+                UI.showToast('Erreur lors du chargement des résultats', 'error');
+            }
+        }
+
+        function displayResults(results) {
+            const analysis = results.analysis;
+            const genai = results.genai_outputs;
+
+            // Score global
+            const scoreGlobal = document.getElementById('scoreGlobal');
+            if (scoreGlobal) {
+                scoreGlobal.textContent = UI.formatPercent(analysis.score_global);
+            }
+
+            // TOP 3 Métiers
+            displayMetiers(analysis.metiers_recommandes);
+
+            // Compétences à développer
+            displayCompetences(analysis.competences_a_developper);
+
+            // Graphiques
+            createRadarChart(analysis.block_scores);
+            createBarChart(analysis.block_scores);
+
+            // GenAI outputs
+            const planDiv = document.getElementById('planProgression');
+            if (planDiv && genai.plan_progression) {
+                planDiv.textContent = genai.plan_progression;
+            }
+
+            const summaryDiv = document.getElementById('executiveSummary');
+            if (summaryDiv && genai.executive_summary) {
+                summaryDiv.textContent = genai.executive_summary;
+            }
+        }
+
+        function displayMetiers(metiers) {
+            const container = document.getElementById('metiersContainer');
+            if (!container) return;
+
+            container.innerHTML = metiers.slice(0, 3).map((metier, index) => `
+                <div class="card slide-in-right" style="animation-delay: ${index * 0.1}s; position: relative;">
+                    <div style="position: absolute; top: 1rem; right: 1rem; font-size: 2rem;">
+                        ${index === 0 ? '🥇' : index === 1 ? '🥈' : '🥉'}
+                    </div>
+                    <div class="card-body">
+                        <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">
+                            ${metier.metier}
+                        </h3>
+                        <div class="badge badge-success mb-2">
+                            Match: ${UI.formatPercent(metier.score)}
+                        </div>
+                        <p style="font-size: 0.95rem; color: var(--text-secondary); margin: 1rem 0;">
+                            ${metier.description}
+                        </p>
+                        <div style="display: flex; justify-content: space-between; padding-top: 1rem; border-top: 1px solid var(--bg-gray); font-size: 0.9rem;">
+                            <span><strong>Niveau:</strong> ${metier.niveau}</span>
+                            <span><strong>Salaire:</strong> ${metier.salaire_moyen}</span>
+                        </div>
+                        <div style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-light);">
+                            <strong>Blocs clés:</strong> ${metier.blocs_cles.join(', ')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function displayCompetences(competences) {
+            const container = document.getElementById('competencesContainer');
+            if (!container) return;
+
+            container.innerHTML = competences.slice(0, 5).map(comp => `
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: var(--bg-light); border-radius: var(--border-radius-small); margin-bottom: 0.75rem;">
+                    <div>
+                        <strong style="color: var(--text-primary);">${comp.competence}</strong>
+                        <br>
+                        <span style="font-size: 0.9rem; color: var(--text-light);">${comp.bloc}</span>
+                    </div>
+                    <span class="badge ${comp.priorite === 'Haute' ? 'badge-warning' : 'badge-info'}">
+                        Priorité ${comp.priorite}
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        function copyExecutiveSummary() {
+            const summary = document.getElementById('executiveSummary').textContent;
+            UI.copyToClipboard(summary);
+        }
+
+        function downloadResults() {
+            const results = Storage.load('aisca_analysis_result');
+            if (results) {
+                UI.downloadJSON(results, `aisca_results_${new Date().toISOString().split('T')[0]}.json`);
+            }
+        }
+    </script>
+</body>
+</html>

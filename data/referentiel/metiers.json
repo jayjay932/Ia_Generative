@@ -1,0 +1,182 @@
+[
+  {
+    "MetierID": "M001",
+    "Metier": "Data Analyst",
+    "Description": "Analyse des données pour produire des insights business actionnables. Crée des tableaux de bord et rapports pour la prise de décision. Maîtrise SQL, Excel, outils de visualisation.",
+    "BlocsRequis": ["Collecte & Préparation", "Analyse & Visualisation", "Communication & Business"],
+    "NiveauExperience": "Junior",
+    "SalaireMoyen": "35-45K€",
+    "Secteurs": ["Finance", "E-commerce", "Marketing", "Santé"]
+  },
+  {
+    "MetierID": "M002",
+    "Metier": "Business Intelligence Analyst",
+    "Description": "Développement de solutions BI pour le reporting et l'analyse décisionnelle. Conception de dashboards Power BI ou Tableau. Optimisation des processus de data warehousing.",
+    "BlocsRequis": ["Collecte & Préparation", "Analyse & Visualisation", "Big Data & Engineering", "Communication & Business"],
+    "NiveauExperience": "Confirmé",
+    "SalaireMoyen": "40-55K€",
+    "Secteurs": ["Finance", "Retail", "Industrie", "Assurance"]
+  },
+  {
+    "MetierID": "M003",
+    "Metier": "Data Scientist",
+    "Description": "Conception et déploiement de modèles prédictifs et prescriptifs. Maîtrise du machine learning, statistiques avancées et programmation Python/R. Résout des problèmes business complexes par la data.",
+    "BlocsRequis": ["Collecte & Préparation", "Analyse & Visualisation", "Machine Learning", "Outils & Technologies", "Communication & Business"],
+    "NiveauExperience": "Confirmé",
+    "SalaireMoyen": "45-65K€",
+    "Secteurs": ["Tech", "Finance", "E-commerce", "Santé", "Industrie"]
+  },
+  {
+    "MetierID": "M004",
+    "Metier": "Machine Learning Engineer",
+    "Description": "Industrialisation et déploiement de modèles ML en production. Expertise en MLOps, architecture cloud et optimisation de performances. Interface entre data scientists et ingénieurs logiciels.",
+    "BlocsRequis": ["Machine Learning", "Big Data & Engineering", "Outils & Technologies"],
+    "NiveauExperience": "Senior",
+    "SalaireMoyen": "55-75K€",
+    "Secteurs": ["Tech", "Finance", "Automobile", "Industrie 4.0"]
+  },
+  {
+    "MetierID": "M005",
+    "Metier": "Data Engineer",
+    "Description": "Construction et maintenance de pipelines de données robustes et scalables. Expertise en SQL, Spark, cloud computing et architecture distribuée. Garant de la qualité et disponibilité des données.",
+    "BlocsRequis": ["Collecte & Préparation", "Big Data & Engineering", "Outils & Technologies"],
+    "NiveauExperience": "Confirmé",
+    "SalaireMoyen": "45-60K€",
+    "Secteurs": ["Tech", "Finance", "Telecom", "E-commerce"]
+  },
+  {
+    "MetierID": "M006",
+    "Metier": "Analytics Engineer",
+    "Description": "Hybride entre data analyst et data engineer. Transforme les données brutes en datasets analytiques via dbt et SQL. Crée des modèles de données pour faciliter l'analyse self-service.",
+    "BlocsRequis": ["Collecte & Préparation", "Analyse & Visualisation", "Big Data & Engineering"],
+    "NiveauExperience": "Confirmé",
+    "SalaireMoyen": "42-58K€",
+    "Secteurs": ["Tech", "E-commerce", "Finance", "SaaS"]
+  },
+  {
+    "MetierID": "M007",
+    "Metier": "Deep Learning Engineer",
+    "Description": "Spécialiste des réseaux de neurones profonds et architectures avancées. Travaille sur computer vision, NLP ou génération de contenu. Maîtrise TensorFlow, PyTorch et GPU computing.",
+    "BlocsRequis": ["Machine Learning", "Big Data & Engineering", "Outils & Technologies"],
+    "NiveauExperience": "Senior",
+    "SalaireMoyen": "60-80K€",
+    "Secteurs": ["Tech", "Recherche", "Automobile", "Santé"]
+  },
+  {
+    "MetierID": "M008",
+    "Metier": "NLP Engineer",
+    "Description": "Expert en traitement du langage naturel. Développe des chatbots, systèmes de traduction, analyse de sentiments. Utilise transformers, BERT, GPT pour applications conversationnelles.",
+    "BlocsRequis": ["Machine Learning", "Outils & Technologies"],
+    "NiveauExperience": "Senior",
+    "SalaireMoyen": "55-75K€",
+    "Secteurs": ["Tech", "Customer Service", "Media", "Legal"]
+  },
+  {
+    "MetierID": "M009",
+    "Metier": "Computer Vision Engineer",
+    "Description": "Spécialiste du traitement et analyse d'images/vidéos par deep learning. Développe des solutions de détection d'objets, reconnaissance faciale, segmentation. CNN, YOLO, OpenCV.",
+    "BlocsRequis": ["Machine Learning", "Outils & Technologies"],
+    "NiveauExperience": "Senior",
+    "SalaireMoyen": "55-75K€",
+    "Secteurs": ["Automobile", "Sécurité", "Santé", "Retail"]
+  },
+  {
+    "MetierID": "M010",
+    "Metier": "MLOps Engineer",
+    "Description": "Industrialise le cycle de vie des modèles ML de bout en bout. CI/CD pour ML, monitoring de modèles en production, gestion de la dérive. Kubeflow, MLflow, SageMaker.",
+    "BlocsRequis": ["Machine Learning", "Big Data & Engineering"],
+    "NiveauExperience": "Senior",
+    "SalaireMoyen": "55-70K€",
+    "Secteurs": ["Tech", "Finance", "E-commerce", "SaaS"]
+  },
+  {
+    "MetierID": "M011",
+    "Metier": "Big Data Architect",
+    "Description": "Conçoit l'architecture globale des systèmes de données massives. Expertise Hadoop, Spark, data lakes, cloud. Garantit la scalabilité et performance des infrastructures data.",
+    "BlocsRequis": ["Big Data & Engineering", "Outils & Technologies"],
+    "NiveauExperience": "Lead",
+    "SalaireMoyen": "65-85K€",
+    "Secteurs": ["Tech", "Finance", "Telecom", "Industrie"]
+  },
+  {
+    "MetierID": "M012",
+    "Metier": "Data Product Manager",
+    "Description": "Définit la vision et roadmap de produits data-driven. Interface business/tech. Priorise les features analytiques selon la valeur business. Connaissances data + product management.",
+    "BlocsRequis": ["Analyse & Visualisation", "Communication & Business"],
+    "NiveauExperience": "Confirmé",
+    "SalaireMoyen": "50-70K€",
+    "Secteurs": ["Tech", "E-commerce", "SaaS", "Finance"]
+  },
+  {
+    "MetierID": "M013",
+    "Metier": "Quantitative Analyst (Quant)",
+    "Description": "Développe des modèles mathématiques et statistiques pour les marchés financiers. Algorithmes de trading, gestion de risque, pricing d'instruments. Expertise mathématiques + programmation.",
+    "BlocsRequis": ["Analyse & Visualisation", "Machine Learning", "Outils & Technologies"],
+    "NiveauExperience": "Senior",
+    "SalaireMoyen": "70-100K€",
+    "Secteurs": ["Finance", "Trading", "Assurance"]
+  },
+  {
+    "MetierID": "M014",
+    "Metier": "Data Governance Specialist",
+    "Description": "Assure la qualité, sécurité et conformité des données dans l'organisation. Définit les politiques de data governance. Expertise RGPD, data lineage, data catalogs.",
+    "BlocsRequis": ["Collecte & Préparation", "Big Data & Engineering", "Communication & Business"],
+    "NiveauExperience": "Confirmé",
+    "SalaireMoyen": "45-60K€",
+    "Secteurs": ["Finance", "Santé", "Assurance", "Public"]
+  },
+  {
+    "MetierID": "M015",
+    "Metier": "Research Scientist (AI/ML)",
+    "Description": "Recherche fondamentale en IA et machine learning. Publie des papers académiques, développe de nouveaux algorithmes. PhD souvent requis. Travaille sur problèmes ouverts de recherche.",
+    "BlocsRequis": ["Machine Learning", "Analyse & Visualisation", "Outils & Technologies"],
+    "NiveauExperience": "Lead",
+    "SalaireMoyen": "65-90K€",
+    "Secteurs": ["Recherche", "Tech Giants", "Laboratoires"]
+  },
+  {
+    "MetierID": "M016",
+    "Metier": "Marketing Data Analyst",
+    "Description": "Analyse les performances marketing et ROI des campagnes. Attribution multi-touch, segmentation clients, A/B testing. Optimise les budgets marketing par la data.",
+    "BlocsRequis": ["Collecte & Préparation", "Analyse & Visualisation", "Communication & Business"],
+    "NiveauExperience": "Junior",
+    "SalaireMoyen": "35-50K€",
+    "Secteurs": ["Marketing", "E-commerce", "Media", "Retail"]
+  },
+  {
+    "MetierID": "M017",
+    "Metier": "Healthcare Data Analyst",
+    "Description": "Analyse des données de santé pour améliorer les soins et opérations hospitalières. Respecte HIPAA et normes médicales. Statistiques biomédicales, épidémiologie quantitative.",
+    "BlocsRequis": ["Collecte & Préparation", "Analyse & Visualisation", "Communication & Business"],
+    "NiveauExperience": "Confirmé",
+    "SalaireMoyen": "40-55K€",
+    "Secteurs": ["Santé", "Pharmaceutique", "Hôpitaux"]
+  },
+  {
+    "MetierID": "M018",
+    "Metier": "Fraud Detection Specialist",
+    "Description": "Développe des systèmes de détection de fraude en temps réel. Anomaly detection, graph analytics, behavioral analysis. Protège les transactions financières et e-commerce.",
+    "BlocsRequis": ["Machine Learning", "Big Data & Engineering", "Analyse & Visualisation"],
+    "NiveauExperience": "Confirmé",
+    "SalaireMoyen": "48-65K€",
+    "Secteurs": ["Finance", "E-commerce", "Assurance", "Banque"]
+  },
+  {
+    "MetierID": "M019",
+    "Metier": "IoT Data Engineer",
+    "Description": "Gère les flux de données massifs provenant de capteurs IoT. Stream processing temps réel, edge computing. Architecture pour millions d'appareils connectés.",
+    "BlocsRequis": ["Big Data & Engineering", "Collecte & Préparation", "Outils & Technologies"],
+    "NiveauExperience": "Confirmé",
+    "SalaireMoyen": "46-62K€",
+    "Secteurs": ["Industrie 4.0", "Smart Cities", "Automobile", "Énergie"]
+  },
+  {
+    "MetierID": "M020",
+    "Metier": "AI Ethics Consultant",
+    "Description": "Évalue les impacts éthiques et sociaux des systèmes d'IA. Bias detection, fairness, explicabilité. Conseille sur la gouvernance responsable de l'IA.",
+    "BlocsRequis": ["Machine Learning", "Communication & Business"],
+    "NiveauExperience": "Senior",
+    "SalaireMoyen": "55-75K€",
+    "Secteurs": ["Conseil", "Tech", "Public", "Recherche"]
+  }
+]

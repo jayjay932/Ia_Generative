@@ -1,0 +1,194 @@
+{
+  "session_id": "111c1d80-56a7-422a-8cbb-12ba91d4e1af",
+  "analysis": {
+    "block_scores": {
+      "Collecte & Préparation": {
+        "score": 0.423,
+        "weight": 1.0,
+        "top_competences": [
+          {
+            "nom": "Sampling stratégique",
+            "score": 0.342
+          },
+          {
+            "nom": "Gestion données manquantes",
+            "score": 0.329
+          },
+          {
+            "nom": "Validation qualité données",
+            "score": 0.284
+          }
+        ]
+      },
+      "Analyse & Visualisation": {
+        "score": 0.346,
+        "weight": 1.0,
+        "top_competences": [
+          {
+            "nom": "Analyse de cohortes",
+            "score": 0.318
+          },
+          {
+            "nom": "Analyse de corrélation",
+            "score": 0.298
+          },
+          {
+            "nom": "Tests statistiques",
+            "score": 0.288
+          }
+        ]
+      },
+      "Machine Learning": {
+        "score": 0.532,
+        "weight": 1.2,
+        "top_competences": [
+          {
+            "nom": "Natural Language Processing",
+            "score": 0.439
+          },
+          {
+            "nom": "Reinforcement Learning",
+            "score": 0.354
+          },
+          {
+            "nom": "Time series forecasting",
+            "score": 0.331
+          }
+        ]
+      },
+      "Big Data & Engineering": {
+        "score": 0.483,
+        "weight": 1.1,
+        "top_competences": [
+          {
+            "nom": "Data streaming",
+            "score": 0.359
+          },
+          {
+            "nom": "Data warehousing",
+            "score": 0.355
+          },
+          {
+            "nom": "CI/CD pipelines",
+            "score": 0.327
+          }
+        ]
+      },
+      "Outils & Technologies": {
+        "score": 0.406,
+        "weight": 1.0,
+        "top_competences": [
+          {
+            "nom": "PyTorch framework",
+            "score": 0.375
+          },
+          {
+            "nom": "Programmation R",
+            "score": 0.335
+          },
+          {
+            "nom": "Jupyter notebooks",
+            "score": 0.26
+          }
+        ]
+      },
+      "Communication & Business": {
+        "score": 0.177,
+        "weight": 0.9,
+        "top_competences": [
+          {
+            "nom": "Collaboration équipe",
+            "score": 0.285
+          },
+          {
+            "nom": "Business acumen",
+            "score": 0.279
+          },
+          {
+            "nom": "Documentation technique",
+            "score": 0.194
+          }
+        ]
+      }
+    },
+    "score_global": 0.404,
+    "metiers_recommandes": [
+      {
+        "metier": "MLOps Engineer",
+        "score": 0.508,
+        "description": "Industrialise le cycle de vie des modèles ML de bout en bout. CI/CD pour ML, monitoring de modèles en production, gestion de la dérive. Kubeflow, MLflow, SageMaker.",
+        "salaire_moyen": "55-70K€",
+        "niveau": "Senior",
+        "blocs_cles": [
+          "Machine Learning",
+          "Big Data & Engineering"
+        ]
+      },
+      {
+        "metier": "Machine Learning Engineer",
+        "score": 0.474,
+        "description": "Industrialisation et déploiement de modèles ML en production. Expertise en MLOps, architecture cloud et optimisation de performances. Interface entre data scientists et ingénieurs logiciels.",
+        "salaire_moyen": "55-75K€",
+        "niveau": "Senior",
+        "blocs_cles": [
+          "Machine Learning",
+          "Big Data & Engineering",
+          "Outils & Technologies"
+        ]
+      },
+      {
+        "metier": "Deep Learning Engineer",
+        "score": 0.474,
+        "description": "Spécialiste des réseaux de neurones profonds et architectures avancées. Travaille sur computer vision, NLP ou génération de contenu. Maîtrise TensorFlow, PyTorch et GPU computing.",
+        "salaire_moyen": "60-80K€",
+        "niveau": "Senior",
+        "blocs_cles": [
+          "Machine Learning",
+          "Big Data & Engineering",
+          "Outils & Technologies"
+        ]
+      }
+    ],
+    "competences_a_developper": [
+      {
+        "competence": "Gradient Boosting",
+        "bloc": "Machine Learning",
+        "score_actuel": -0.028,
+        "priorite": "Haute"
+      },
+      {
+        "competence": "Cloud computing AWS",
+        "bloc": "Big Data & Engineering",
+        "score_actuel": -0.0,
+        "priorite": "Haute"
+      },
+      {
+        "competence": "Infrastructure as Code",
+        "bloc": "Big Data & Engineering",
+        "score_actuel": 0.014,
+        "priorite": "Haute"
+      },
+      {
+        "competence": "Cloud computing Azure",
+        "bloc": "Big Data & Engineering",
+        "score_actuel": 0.017,
+        "priorite": "Haute"
+      },
+      {
+        "competence": "TensorFlow framework",
+        "bloc": "Outils & Technologies",
+        "score_actuel": 0.03,
+        "priorite": "Haute"
+      }
+    ]
+  },
+  "genai_outputs": {
+    "plan_progression": "📋 PLAN DE PROGRESSION (Version Standard)\n\nCompétences prioritaires à développer:\n1. Gradient Boosting (Bloc: Machine Learning)\n2. Cloud computing AWS (Bloc: Big Data & Engineering)\n3. Infrastructure as Code (Bloc: Big Data & Engineering)\n\n💡 Recommandation: Concentrez-vous sur ces compétences pour améliorer votre score global.",
+    "executive_summary": "Profil Confirmé (3-5 ans d'expérience) avec un score de couverture de 40%. Orienté vers les métiers: MLOps Engineer, Machine Learning Engineer."
+  },
+  "metadata": {
+    "timestamp": "2026-01-13T09:51:30.495691",
+    "texte_enrichi": false,
+    "last_update": "2026-01-13T09:51:30.495691"
+  }
+}

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AISCA DataCareer - Trouvez votre métier idéal dans la Data Science">
+    <title>AISCA DataCareer - Analyse de Profil</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <span>AISCA DataCareer</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/" class="active">Profilage</a></li>
+                <li><a href="/chat">Chat Assistant</a></li>
+                <li><a href="#about">À propos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="section-hero">
+        <div class="container-narrow">
+            <h1 class="fade-in">Découvrez Votre Métier Idéal dans la Data</h1>
+            <p class="fade-in" style="animation-delay: 0.1s; font-size: 1.25rem; color: var(--text-secondary);">
+                Analyse sémantique de votre profil pour des recommandations personnalisées
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Form -->
+    <section class="section">
+        <div class="container-narrow">
+            <form id="profileForm" class="fade-in" style="animation-delay: 0.2s;">
+                
+                <!-- Section 1: Profil Général -->
+                <div class="card mb-4 form-section" data-section="1">
+                    <div class="card-header">
+                        <h3 class="card-title">📋 Votre Profil</h3>
+                        <span class="badge badge-primary">Étape 1/4</span>
+                    </div>
+                    <div class="card-body">
+                        
+                        <!-- Statut -->
+                        <div class="form-group">
+                            <label class="form-label form-label-required" for="statut">
+                                Quel est votre statut actuel ?
+                            </label>
+                            <select id="statut" name="statut" class="form-select" required>
+                                <option value="">-- Sélectionnez --</option>
+                            </select>
+                        </div>
+
+                        <!-- Secteur -->
+                        <div class="form-group">
+                            <label class="form-label form-label-required" for="secteur">
+                                Dans quel secteur travaillez-vous (ou souhaitez-vous travailler) ?
+                            </label>
+                            <select id="secteur" name="secteur" class="form-select" required>
+                                <option value="">-- Sélectionnez --</option>
+                            </select>
+                        </div>
+
+                        <!-- Objectif -->
+                        <div class="form-group">
+                            <label class="form-label form-label-required" for="objectif">
+                                Quel est votre objectif professionnel ?
+                            </label>
+                            <select id="objectif" name="objectif" class="form-select" required>
+                                <option value="">-- Sélectionnez --</option>
+                            </select>
+                        </div>
+
+                    </div>
+                    <div class="card-footer" style="display: flex; justify-content: flex-end; padding-top: 1.5rem;">
+                        <button type="button" class="btn btn-primary" onclick="nextSection(2)">
+                            Suivant →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Section 2: Description Libre -->
+                <div class="card mb-4 form-section hidden" data-section="2">
+                    <div class="card-header">
+                        <h3 class="card-title">✍️ Votre Expérience</h3>
+                        <span class="badge badge-primary">Étape 2/4</span>
+                    </div>
+                    <div class="card-body">
+                        
+                        <div class="form-group">
+                            <label class="form-label form-label-required" for="texte_libre">
+                                Décrivez votre expérience et vos compétences en Data
+                            </label>
+                            <textarea 
+                                id="texte_libre" 
+                                name="texte_libre" 
+                                class="form-textarea" 
+                                placeholder="Exemple: J'ai travaillé 2 ans comme analyste de données. Je maîtrise Python, SQL et Power BI. J'ai réalisé des projets d'analyse prédictive et de visualisation de données pour le marketing..."
+                                rows="6"
+                                required
+                            ></textarea>
+                            <span class="form-hint">
+                                Minimum 50 caractères. Décrivez vos projets, outils utilisés, domaines d'expertise...
+                            </span>
+                            <span class="form-error">Veuillez fournir une description d'au moins 50 caractères</span>
+                        </div>
+
+                    </div>
+                    <div class="card-footer" style="display: flex; justify-content: space-between; padding-top: 1.5rem;">
+                        <button type="button" class="btn btn-secondary" onclick="prevSection(1)">
+                            ← Retour
+                        </button>
+                        <button type="button" class="btn btn-primary" onclick="nextSection(3)">
+                            Suivant →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Section 3: Évaluation Outils -->
+                <div class="card mb-4 form-section hidden" data-section="3">
+                    <div class="card-header">
+                        <h3 class="card-title">🛠️ Maîtrise des Outils</h3>
+                        <span class="badge badge-primary">Étape 3/4</span>
+                    </div>
+                    <div class="card-body">
+                        
+                        <p style="margin-bottom: 2rem; color: var(--text-secondary);">
+                            Évaluez votre niveau sur une échelle de 1 (débutant) à 5 (expert)
+                        </p>
+
+                        <div class="likert-container" id="outilsContainer">
+                            <!-- Généré dynamiquement par JavaScript -->
+                        </div>
+
+                    </div>
+                    <div class="card-footer" style="display: flex; justify-content: space-between; padding-top: 1.5rem;">
+                        <button type="button" class="btn btn-secondary" onclick="prevSection(2)">
+                            ← Retour
+                        </button>
+                        <button type="button" class="btn btn-primary" onclick="nextSection(4)">
+                            Suivant →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Section 4: Récapitulatif -->
+                <div class="card mb-4 form-section hidden" data-section="4">
+                    <div class="card-header">
+                        <h3 class="card-title">✅ Récapitulatif</h3>
+                        <span class="badge badge-success">Étape 4/4</span>
+                    </div>
+                    <div class="card-body" id="recapitulatif">
+                        <!-- Généré dynamiquement -->
+                    </div>
+                    <div class="card-footer" style="display: flex; justify-content: space-between; padding-top: 1.5rem;">
+                        <button type="button" class="btn btn-secondary" onclick="prevSection(3)">
+                            ← Modifier
+                        </button>
+                        <button type="submit" class="btn btn-primary btn-large">
+                            🚀 Lancer l'Analyse
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </section>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="spinner"></div>
+        <p class="loading-text">Analyse de votre profil en cours...</p>
+        <p style="color: var(--text-light); font-size: 0.9rem; margin-top: 0.5rem;">
+            Cela peut prendre quelques secondes
+        </p>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background: var(--bg-white); padding: 2rem 0; margin-top: 4rem; border-top: 1px solid var(--bg-gray);">
+        <div class="container text-center">
+            <p style="color: var(--text-light);">
+                © 2026 AISCA DataCareer - Projet Académique EFREI
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/assets/js/app.js"></script>
+    <script src="/assets/js/profiling.js"></script>
+</body>
+</html>

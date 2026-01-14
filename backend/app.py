@@ -11,10 +11,15 @@ from pathlib import Path
 from datetime import datetime
 
 from backend.config import CORS_ORIGINS, LOG_FORMAT, USERS_DIR
+from backend.services.rag_profile_aware import ProfileAwareChat
 from backend.services.nlp_engine import NLPEngine
 from backend.services.genai_service import GenAIService
 from backend.utils.validators import validate_user_input
 from backend.utils.session_manager import SessionManager
+
+
+print("✓ Import ProfileAwareChat réussi")
+
 
 
 # Configuration logging
@@ -32,11 +37,18 @@ try:
     nlp_engine = NLPEngine()
     genai_service = GenAIService()
     session_manager = SessionManager()
+    
+    # NOUVEAU: Service de chat avec analyse de profil
+    from backend.config import OPENAI_API_KEY
+    profile_chat = ProfileAwareChat(
+        openai_api_key=OPENAI_API_KEY,
+        nlp_engine=nlp_engine
+    )
+    
     logger.info("✓ Services initialisés avec succès")
 except Exception as e:
     logger.error(f"❌ Erreur initialisation services: {e}")
     raise
-
 
 # === ROUTES FRONTEND ===
 
@@ -155,20 +167,23 @@ def analyze_profile():
         
         # Construction de la réponse complète
         response = {
-            "session_id": data.get('session_id'),
-            "analysis": {
-                "block_scores": analysis_result['block_scores'],
-                "score_global": analysis_result['score_global'],
-                "metiers_recommandes": analysis_result['metiers_recommandes'],
-                "competences_a_developper": analysis_result['competences_a_developper']
-            },
-            "genai_outputs": {
-                "plan_progression": progression_plan,
-                "executive_summary": executive_summary
-            },
-            "metadata": {
-                "timestamp": datetime.now().isoformat(),
-                "texte_enrichi": data['texte_libre'] != texte_libre
+        "session_id": data.get('session_id'),
+        "statut": data.get('statut'), 
+        "secteur": data.get('secteur'),  
+        "objectif": data.get('objectif'),  
+        "analysis": {
+            "block_scores": analysis_result['block_scores'],
+            "score_global": analysis_result['score_global'],
+            "metiers_recommandes": analysis_result['metiers_recommandes'],
+            "competences_a_developper": analysis_result['competences_a_developper']
+        },
+        "genai_outputs": {
+            "plan_progression": progression_plan,
+            "executive_summary": executive_summary
+        },
+        "metadata": {
+            "timestamp": datetime.now().isoformat(),
+            "texte_enrichi": data['texte_libre'] != texte_libre
             }
         }
         
@@ -187,75 +202,74 @@ def analyze_profile():
         }), 500
 
 
-@app.route('/api/chat', methods=['POST'])
-def chat_rag():
+@app.route('/api/chat/message', methods=['POST'])
+def chat_with_profile():
     """
-    Endpoint pour le chat conversationnel RAG
+    Chat conversationnel avec analyse de profil préalable
     
     Body JSON:
     {
         "session_id": "uuid",
         "message": "Comment devenir Data Scientist ?",
-        "context": {...}  # Résultats d'analyse précédents
+        "response_mode": "conversational|recommendation|explanation"
     }
     """
     try:
         data = request.json
         message = data.get('message', '').strip()
         session_id = data.get('session_id')
-        context = data.get('context', {})
+        mode = data.get('response_mode', 'conversational')
         
         if not message:
             return jsonify({"error": "Message vide"}), 400
         
+        if not session_id:
+            return jsonify({"error": "Session ID requis"}), 400
+        
         logger.info(f"💬 Chat - Session {session_id}: {message[:50]}...")
         
-        # Construction du prompt contextuel
-        system_context = f"""Tu es un conseiller carrière spécialisé en Data Science.
-
-CONTEXTE DE L'UTILISATEUR:
-- Score global: {context.get('score_global', 'N/A')}
-- Métiers recommandés: {', '.join([m.get('metier', '') for m in context.get('metiers_recommandes', [])])}
-
-Réponds de manière concise et actionnable aux questions de l'utilisateur."""
-
-        # Appel GenAI
-        from openai import OpenAI
-        from backend.config import OPENAI_API_KEY, OPENAI_MODEL
+        # Récupération des résultats d'analyse depuis la session
+        session_data = session_manager.load_session(session_id)
         
-        if not OPENAI_API_KEY:
+        if not session_data:
             return jsonify({
-                "response": "Le chat conversationnel nécessite une clé API OpenAI configurée."
-            }), 503
+                "error": "Session non trouvée",
+                "message": "Veuillez d'abord compléter le questionnaire",
+                "redirect": "/"
+            }), 404
         
-        client = OpenAI(api_key=OPENAI_API_KEY)
+        # Extraction des données nécessaires
+        analysis_results = session_data.get('analysis', {})
         
-        completion = client.chat.completions.create(
-            model=OPENAI_MODEL,
-            messages=[
-                {"role": "system", "content": system_context},
-                {"role": "user", "content": message}
-            ],
-            max_tokens=300,
-            temperature=0.7
+        # Reconstruction du profil utilisateur
+        # (à adapter selon ce que vous stockez dans la session)
+        user_profile = {
+            'statut': session_data.get('statut', 'N/A'),
+            'secteur': session_data.get('secteur', 'N/A'),
+            'objectif': session_data.get('objectif', 'N/A')
+        }
+        
+        # Appel au service de chat avec analyse
+        result = profile_chat.chat(
+            user_message=message,
+            analysis_results=analysis_results,
+            user_profile=user_profile,
+            mode=mode
         )
         
-        response_text = completion.choices[0].message.content
-        
-        logger.info(f"✓ Réponse générée ({len(response_text)} caractères)")
+        logger.info(f"✓ Réponse générée (mode: {mode})")
         
         return jsonify({
-            "response": response_text,
-            "timestamp": datetime.now().isoformat()
+            'success': True,
+            'data': result
         }), 200
         
     except Exception as e:
-        logger.error(f"Erreur chat: {e}")
+        logger.error(f"Erreur chat: {e}", exc_info=True)
         return jsonify({
             "error": "Erreur lors du traitement du message",
             "details": str(e)
         }), 500
-
 
 @app.route('/api/session/<session_id>', methods=['GET'])
 def get_session(session_id):
@@ -289,6 +303,98 @@ def get_competences():
         logger.error(f"Erreur récupération compétences: {e}")
         return jsonify({"error": str(e)}), 500
 
+@app.route('/api/chat/profile-summary', methods=['GET'])
+def get_profile_summary():
+    """
+    Récupère un résumé du profil analysé
+    
+    Query params: ?session_id=uuid
+    """
+    try:
+        session_id = request.args.get('session_id')
+        
+        if not session_id:
+            return jsonify({"error": "Session ID requis"}), 400
+        
+        session_data = session_manager.load_session(session_id)
+        
+        if not session_data:
+            return jsonify({
+                "success": False,
+                "message": "Aucune analyse disponible"
+            }), 404
+        
+        analysis = session_data.get('analysis', {})
+        
+        return jsonify({
+            'success': True,
+            'profile': {
+                'score_global': analysis.get('score_global', 0),
+                'block_scores': analysis.get('block_scores', {}),
+                'metiers_top3': [
+                    m['metier'] for m in analysis.get('metiers_recommandes', [])[:3]
+                ],
+                'competences_prioritaires': [
+                    {
+                        'competence': c['competence'],
+                        'bloc': c.get('bloc', ''),
+                        'priorite': c.get('priorite', 'MOYENNE')
+                    }
+                    for c in analysis.get('competences_a_developper', [])[:5]
+                ],
+                'points_forts': profile_chat._get_points_forts(analysis),
+                'points_faibles': profile_chat._get_points_faibles(analysis)
+            }
+        }), 200
+        
+    except Exception as e:
+        logger.error(f"Erreur récupération profil: {e}")
+        return jsonify({'error': str(e)}), 500
+
+
+@app.route('/api/chat/suggestions', methods=['GET'])
+def get_smart_suggestions():
+    """
+    Génère des suggestions de questions personnalisées
+    
+    Query params: ?session_id=uuid
+    """
+    try:
+        session_id = request.args.get('session_id')
+        
+        if not session_id:
+            # Suggestions génériques
+            return jsonify({
+                'success': True,
+                'suggestions': [
+                    "Quelles sont les compétences essentielles pour un Data Scientist ?",
+                    "Comment me former au Machine Learning ?",
+                    "Quels métiers correspondent à mon profil ?",
+                    "Quelle est la différence entre Data Engineer et Data Scientist ?"
+                ]
+            })
+        
+        session_data = session_manager.load_session(session_id)
+        
+        if not session_data:
+            return jsonify({
+                'success': True,
+                'suggestions': [
+                    "Complétez d'abord le questionnaire pour obtenir des suggestions personnalisées"
+                ]
+            })
+        
+        analysis = session_data.get('analysis', {})
+        suggestions = profile_chat.get_smart_suggestions(analysis)
+        
+        return jsonify({
+            'success': True,
+            'suggestions': suggestions
+        }), 200
+        
+    except Exception as e:
+        logger.error(f"Erreur suggestions: {e}")
+        return jsonify({'error': str(e)}), 500
 
 # === ERROR HANDLERS ===
 

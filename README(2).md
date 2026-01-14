@@ -1,4 +1,4 @@
-# 🚀 AISCA DataCareer
+# AISCA DataCareer
 
 **Système de Recommandation de Métiers Data Science basé sur l'Analyse Sémantique**
 

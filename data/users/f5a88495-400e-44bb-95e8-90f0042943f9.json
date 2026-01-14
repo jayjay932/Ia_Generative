@@ -1,0 +1,196 @@
+{
+  "session_id": "f5a88495-400e-44bb-95e8-90f0042943f9",
+  "statut": "Confirmé (3-5 ans d'expérience)",
+  "secteur": "Énergie/Utilities",
+  "objectif": "Devenir freelance/consultant",
+  "analysis": {
+    "block_scores": {
+      "Collecte & Préparation": {
+        "score": 0.402,
+        "weight": 1.0,
+        "top_competences": [
+          {
+            "nom": "Sampling stratégique",
+            "score": 0.325
+          },
+          {
+            "nom": "Normalisation données",
+            "score": 0.316
+          },
+          {
+            "nom": "Validation qualité données",
+            "score": 0.309
+          }
+        ]
+      },
+      "Analyse & Visualisation": {
+        "score": 0.337,
+        "weight": 1.0,
+        "top_competences": [
+          {
+            "nom": "Analyse de cohortes",
+            "score": 0.322
+          },
+          {
+            "nom": "A/B Testing",
+            "score": 0.31
+          },
+          {
+            "nom": "Analyse de variance",
+            "score": 0.298
+          }
+        ]
+      },
+      "Machine Learning": {
+        "score": 0.402,
+        "weight": 1.2,
+        "top_competences": [
+          {
+            "nom": "Time series forecasting",
+            "score": 0.32
+          },
+          {
+            "nom": "Reinforcement Learning",
+            "score": 0.316
+          },
+          {
+            "nom": "Natural Language Processing",
+            "score": 0.316
+          }
+        ]
+      },
+      "Big Data & Engineering": {
+        "score": 0.276,
+        "weight": 1.1,
+        "top_competences": [
+          {
+            "nom": "Data warehousing",
+            "score": 0.462
+          },
+          {
+            "nom": "Data streaming",
+            "score": 0.383
+          },
+          {
+            "nom": "Containerization Docker",
+            "score": 0.339
+          }
+        ]
+      },
+      "Outils & Technologies": {
+        "score": 0.275,
+        "weight": 1.0,
+        "top_competences": [
+          {
+            "nom": "Pandas DataFrames",
+            "score": 0.277
+          },
+          {
+            "nom": "PyTorch framework",
+            "score": 0.26
+          },
+          {
+            "nom": "Programmation Python",
+            "score": 0.257
+          }
+        ]
+      },
+      "Communication & Business": {
+        "score": 0.16,
+        "weight": 0.9,
+        "top_competences": [
+          {
+            "nom": "Documentation technique",
+            "score": 0.248
+          },
+          {
+            "nom": "Collaboration équipe",
+            "score": 0.225
+          },
+          {
+            "nom": "Business acumen",
+            "score": 0.215
+          }
+        ]
+      }
+    },
+    "score_global": 0.314,
+    "metiers_recommandes": [
+      {
+        "metier": "MLOps Engineer",
+        "score": 0.339,
+        "description": "Industrialise le cycle de vie des modèles ML de bout en bout. CI/CD pour ML, monitoring de modèles en production, gestion de la dérive. Kubeflow, MLflow, SageMaker.",
+        "salaire_moyen": "55-70K€",
+        "niveau": "Senior",
+        "blocs_cles": [
+          "Machine Learning",
+          "Big Data & Engineering"
+        ]
+      },
+      {
+        "metier": "Analytics Engineer",
+        "score": 0.338,
+        "description": "Hybride entre data analyst et data engineer. Transforme les données brutes en datasets analytiques via dbt et SQL. Crée des modèles de données pour faciliter l'analyse self-service.",
+        "salaire_moyen": "42-58K€",
+        "niveau": "Confirmé",
+        "blocs_cles": [
+          "Collecte & Préparation",
+          "Analyse & Visualisation",
+          "Big Data & Engineering"
+        ]
+      },
+      {
+        "metier": "NLP Engineer",
+        "score": 0.338,
+        "description": "Expert en traitement du langage naturel. Développe des chatbots, systèmes de traduction, analyse de sentiments. Utilise transformers, BERT, GPT pour applications conversationnelles.",
+        "salaire_moyen": "55-75K€",
+        "niveau": "Senior",
+        "blocs_cles": [
+          "Machine Learning",
+          "Outils & Technologies"
+        ]
+      }
+    ],
+    "competences_a_developper": [
+      {
+        "competence": "TensorFlow framework",
+        "bloc": "Outils & Technologies",
+        "score_actuel": -0.037,
+        "priorite": "Haute"
+      },
+      {
+        "competence": "Infrastructure as Code",
+        "bloc": "Big Data & Engineering",
+        "score_actuel": -0.022,
+        "priorite": "Haute"
+      },
+      {
+        "competence": "Scikit-learn library",
+        "bloc": "Outils & Technologies",
+        "score_actuel": 0.017,
+        "priorite": "Haute"
+      },
+      {
+        "competence": "Cloud computing AWS",
+        "bloc": "Big Data & Engineering",
+        "score_actuel": 0.027,
+        "priorite": "Haute"
+      },
+      {
+        "competence": "Gradient Boosting",
+        "bloc": "Machine Learning",
+        "score_actuel": 0.03,
+        "priorite": "Haute"
+      }
+    ]
+  },
+  "genai_outputs": {
+    "plan_progression": "1. **Diagnostic synthétique**  \nVous avez une expérience solide dans le secteur de l'énergie, mais pour réussir en tant que freelance ou consultant, vous devez renforcer vos compétences techniques en machine learning et cloud computing. Votre score global indique une marge d'amélioration significative dans des domaines clés.\n\n2. **Priorités de développement**  \n- Maîtrise du framework TensorFlow  \n- Infrastructure as Code (IaC) avec des outils comme Terraform  \n- Utilisation avancée de la bibliothèque Scikit-learn  \n- Compétences en cloud computing, particulièrement sur AWS  \n- Approfondissement des techniques de Gradient Boosting en machine learning  \n\n3. **Plan d'action sur 6 mois**  \n**Mois 1-2 : Formation et pratique sur TensorFlow et Scikit-learn**  \n- Suivez un cours en ligne sur TensorFlow (ex : coursera ou Udacity)  \n- Réalisez un projet concret utilisant TensorFlow et Scikit-learn, tel qu’un modèle de prédiction des prix de l'énergie.  \n\n**Mois 3 : Infrastructure as Code et Cloud Computing**  \n- Apprenez à utiliser Terraform pour gérer des infrastructures cloud.  \n- Créez un projet simple sur AWS pour déployer un modèle machine learning, en utilisant des services comme SageMaker.  \n\n**Mois 4 : Approfondissement des techniques de Gradient Boosting**  \n- Suivez un cours sur les méthodes d'ensemble, notamment le Gradient Boosting.  \n- Implémentez un projet d'analyse de données dans le secteur de l'énergie, en utilisant le Gradient Boosting pour améliorer les prédictions.  \n\n**Mois 5 : Consolidation et Création d'un Portfolio**  \n- Documentez vos projets dans un portfolio en ligne (GitHub ou site personnel).  \n- Participez à des hackathons ou compétitions en ligne pour renforcer votre réseau et votre visibilité.  \n\n**Mois 6 : Préparation à la Freelance/Consultation**  \n- Suivez une formation sur les compétences commerciales et le marketing pour freelances.  \n- Établissez un réseau dans le secteur de l'énergie pour identifier des opportunités de consulting.  \n\n4. **Ressources recommandées**  \n- **TensorFlow** : \"Deep Learning Specialization\" sur Coursera (Andrew Ng)  \n- **Scikit-learn** : \"Applied Data Science with Python\" sur Coursera  \n- **Infrastructure as Code** :",
+    "executive_summary": "Professionnel confirmé dans le secteur de l'énergie et des utilities, je me spécialise dans la collecte et la préparation de données, ainsi que dans le machine learning, pour transformer des insights en décisions stratégiques. Mon expertise se concentre sur l'analyse et la visualisation des données, me permettant de créer des solutions innovantes et performantes. Passionné par l'optimisation des processus, je vise à donner une dimension opérationnelle aux projets d'intelligence artificielle, en me dirigeant vers des rôles tels que MLOps Engineer et Analytics Engineer."
+  },
+  "metadata": {
+    "timestamp": "2026-01-14T09:51:28.267006",
+    "texte_enrichi": false,
+    "last_update": "2026-01-14T09:51:28.267006"
+  }
+}
